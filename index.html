@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Интерактивный справочник по тактике CQB — наглядные анимации тактических приёмов ближнего боя.">
+  <title>CQB Tactics — Интерактивный справочник</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <span class="header__badge">Tactical Reference</span>
+    <h1 class="header__title">CQB TACTICS</h1>
+    <p class="header__subtitle">Интерактивный справочник тактик ближнего боя</p>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+    <article class="tactic-card">
+
+      <!-- Card Header -->
+      <div class="tactic-card__header">
+        <h2 class="tactic-card__title">Вход Крест-накрест</h2>
+        <span class="tactic-card__tag">Criss-Cross Entry</span>
+      </div>
+
+      <!-- Canvas Animation -->
+      <div class="canvas-container">
+        <canvas id="cqb-canvas"></canvas>
+        <div class="caption-overlay">
+          <span class="caption-text" id="caption-text"></span>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls-panel">
+        <!-- Play/Pause -->
+        <button class="btn btn--play" id="btn-play"><span>⏸</span> Пауза</button>
+
+        <!-- Scrubber -->
+        <div class="scrubber">
+          <span class="scrubber__label">Время</span>
+          <div class="scrubber__track" id="scrubber-track">
+            <div class="scrubber__fill" id="scrubber-fill" style="width:0%"></div>
+            <div class="scrubber__thumb" id="scrubber-thumb" style="left:0%"></div>
+          </div>
+          <span class="scrubber__time" id="scrubber-time">0.0с</span>
+        </div>
+
+        <!-- Toggle Enemy FoV -->
+        <button class="btn btn--toggle" id="btn-fov">
+          <span>👁</span> Обзор врага
+        </button>
+
+        <!-- Restart -->
+        <button class="btn btn--restart" id="btn-restart">
+          <span>↺</span> Повторить
+        </button>
+      </div>
+
+      <!-- Legend -->
+      <div class="legend">
+        <div class="legend__item">
+          <span class="legend__dot legend__dot--op1"></span>
+          Оператор #1
+        </div>
+        <div class="legend__item">
+          <span class="legend__dot legend__dot--op2"></span>
+          Оператор #2
+        </div>
+        <div class="legend__item">
+          <span class="legend__dot legend__dot--enemy"></span>
+          Противник
+        </div>
+        <div class="legend__item">
+          <span class="legend__dot legend__dot--deadzone"></span>
+          Слепая зона
+        </div>
+      </div>
+
+    </article>
+  </main>
+
+  <script src="animation.js"></script>
+</body>
+</html>
