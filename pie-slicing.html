@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Тактика «Нарезка пирога» (Pie Slicing) — пошаговая анимация с интерактивным разбором.">
+    <title>CQB Tactics — Нарезка пирога</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <span class="header__badge">Tactical Reference</span>
+        <h1 class="header__title">CQB TACTICS</h1>
+        <p class="header__subtitle">Интерактивный справочник тактик ближнего боя</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="tactic-nav">
+        <a href="index.html" class="tactic-nav__link">
+            <span class="tactic-nav__icon">⬡</span>
+            Вход Крест-накрест
+        </a>
+        <a href="pie-slicing.html" class="tactic-nav__link tactic-nav__link--active">
+            <span class="tactic-nav__icon">◔</span>
+            Нарезка пирога
+        </a>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+        <article class="tactic-card">
+
+            <!-- Card Header -->
+            <div class="tactic-card__header">
+                <h2 class="tactic-card__title">Нарезка пирога</h2>
+                <span class="tactic-card__tag">Pie Slicing</span>
+            </div>
+
+            <!-- Canvas Animation -->
+            <div class="canvas-container">
+                <canvas id="pie-canvas"></canvas>
+                <div class="caption-overlay">
+                    <span class="caption-text" id="pie-caption-text"></span>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls-panel">
+                <button class="btn btn--play" id="pie-btn-play"><span>⏸</span> Пауза</button>
+
+                <div class="scrubber">
+                    <span class="scrubber__label">Время</span>
+                    <div class="scrubber__track" id="pie-scrubber-track">
+                        <div class="scrubber__fill" id="pie-scrubber-fill" style="width:0%"></div>
+                        <div class="scrubber__thumb" id="pie-scrubber-thumb" style="left:0%"></div>
+                    </div>
+                    <span class="scrubber__time" id="pie-scrubber-time">0.0с</span>
+                </div>
+
+                <button class="btn btn--toggle" id="pie-btn-fov">
+                    <span>👁</span> Обзор врага
+                </button>
+
+                <button class="btn btn--toggle active" id="pie-btn-slice">
+                    <span>◔</span> Нарезка
+                </button>
+
+                <button class="btn btn--restart" id="pie-btn-restart">
+                    <span>↺</span> Повторить
+                </button>
+            </div>
+
+            <!-- Legend -->
+            <div class="legend">
+                <div class="legend__item">
+                    <span class="legend__dot legend__dot--op1"></span>
+                    Оператор
+                </div>
+                <div class="legend__item">
+                    <span class="legend__dot legend__dot--enemy"></span>
+                    Противник
+                </div>
+                <div class="legend__item">
+                    <span class="legend__dot"
+                        style="background:rgba(16,185,129,0.4);border:1px solid rgba(16,185,129,0.6);"></span>
+                    Очищенный сектор
+                </div>
+                <div class="legend__item">
+                    <span class="legend__dot"
+                        style="background:rgba(239,68,68,0.2);border:1px solid rgba(239,68,68,0.4);"></span>
+                    Непроверенная зона
+                </div>
+                <div class="legend__item">
+                    <span class="legend__dot"
+                        style="background:#f59e0b;box-shadow:0 0 6px rgba(245,158,11,0.5);"></span>
+                    Точка опоры
+                </div>
+            </div>
+
+        </article>
+
+        <!-- Detailed Explanation Section -->
+        <section class="explanation">
+            <h2 class="explanation__title">Детальный разбор тактики</h2>
+
+            <div class="explanation__steps">
+                <div class="step-card">
+                    <div class="step-card__number">01</div>
+                    <div class="step-card__content">
+                        <h3>Подход</h3>
+                        <p>Оперативник приближается к дверному проёму вдоль стены коридора. Тело максимально прижато к
+                            стене — минимальный силуэт для противника внутри.</p>
+                    </div>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-card__number">02</div>
+                    <div class="step-card__content">
+                        <h3>Точка опоры</h3>
+                        <p>Ключевой элемент — <strong>верхний угол дверного косяка</strong> (жёлтая точка). Оперативник
+                            «вращается» вокруг этой точки, постепенно открывая комнату по кусочкам, как нарезают пирог.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-card__number">03</div>
+                    <div class="step-card__content">
+                        <h3>Секторное сканирование</h3>
+                        <p>С каждым мини-шагом оперативник «отрезает» новый <strong>сектор</strong> комнаты. Зелёная
+                            зона — уже проверена и безопасна. Красная — ещё не осмотрена. Процесс медленный, но
+                            <strong>минимизирует риск засады</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-card__number">04</div>
+                    <div class="step-card__content">
+                        <h3>Обнаружение угрозы</h3>
+                        <p>Когда сектор нарезки достигает противника, он попадает в поле зрения оперативника.
+                            Преимущество: стрелок видит врага <strong>раньше, чем враг видит его</strong>, благодаря
+                            минимальному силуэту.</p>
+                    </div>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-card__number">05</div>
+                    <div class="step-card__content">
+                        <h3>Вход</h3>
+                        <p>Только после полной «нарезки» оперативник заходит в комнату. Все углы проверены, позиции
+                            противников известны — вход выполняется с <strong>минимальным риском</strong>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <div class="tip-box__icon">💡</div>
+                <div class="tip-box__content">
+                    <strong>Совет:</strong> Включите «Обзор врага» (👁), чтобы увидеть, что противник <em>не видит</em>
+                    оперативника до последнего момента — в этом и есть преимущество «нарезки пирога».
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="pie-slicing.js"></script>
+</body>
+
+</html>

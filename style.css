@@ -27,7 +27,9 @@
 }
 
 /* Reset & Base */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -387,8 +389,190 @@ body::before {
 
 /* Responsive */
 @media (max-width: 600px) {
-  .header { padding: 1.2rem 1rem 0.8rem; }
-  .main { padding: 1rem 0.8rem 3rem; }
-  .controls-panel { padding: 0.8rem 1rem; gap: 0.6rem; }
-  .legend { padding: 0.8rem 1rem; gap: 0.8rem; }
+  .header {
+    padding: 1.2rem 1rem 0.8rem;
+  }
+
+  .main {
+    padding: 1rem 0.8rem 3rem;
+  }
+
+  .controls-panel {
+    padding: 0.8rem 1rem;
+    gap: 0.6rem;
+  }
+
+  .legend {
+    padding: 0.8rem 1rem;
+    gap: 0.8rem;
+  }
+
+  .tactic-nav {
+    gap: 0.3rem;
+    padding: 0.6rem 0.8rem;
+  }
+
+  .step-card {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+}
+
+/* ── Tactic Navigation ──────────────────────────────────── */
+.tactic-nav {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.5rem;
+  background: rgba(10, 14, 23, 0.6);
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.tactic-nav__link {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 0.5em 1.3em;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  transition: all 0.25s ease;
+}
+
+.tactic-nav__link:hover {
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.tactic-nav__link--active {
+  color: var(--accent-cyan);
+  background: rgba(34, 211, 238, 0.08);
+  border-color: rgba(34, 211, 238, 0.25);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.1);
+}
+
+.tactic-nav__icon {
+  font-size: 1rem;
+}
+
+/* ── Explanation Section ────────────────────────────────── */
+.explanation {
+  margin-top: 2rem;
+}
+
+.explanation__title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+  padding-left: 0.8rem;
+  border-left: 3px solid var(--accent-orange);
+}
+
+.explanation__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ── Step Cards ─────────────────────────────────────────── */
+.step-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 1.2rem 1.5rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.step-card:hover {
+  border-color: rgba(245, 158, 11, 0.25);
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.06);
+}
+
+.step-card__number {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--accent-orange);
+  line-height: 1;
+  opacity: 0.5;
+  flex-shrink: 0;
+  min-width: 2.5rem;
+}
+
+.step-card__content h3 {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.4rem;
+}
+
+.step-card__content p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.step-card__content strong {
+  color: var(--accent-orange);
+  font-weight: 600;
+}
+
+/* ── Tip Box ────────────────────────────────────────────── */
+.tip-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: 1.2rem 1.5rem;
+  background: rgba(245, 158, 11, 0.04);
+  border: 1px solid rgba(245, 158, 11, 0.15);
+  border-radius: 12px;
+}
+
+.tip-box__icon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.tip-box__content {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.tip-box__content strong {
+  color: var(--accent-orange);
+}
+
+.tip-box__content em {
+  color: var(--text-primary);
+  font-style: normal;
+  text-decoration: underline;
+  text-decoration-color: rgba(245, 158, 11, 0.3);
+}
+
+/* ── Slice toggle (orange variant) ──────────────────────── */
+.btn--toggle.active[id*="slice"] {
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--accent-orange);
+  border-color: rgba(245, 158, 11, 0.3);
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.15);
 }
